@@ -529,26 +529,42 @@ document.addEventListener('DOMContentLoaded', () => {
     const newsletterEmail = document.getElementById('newsletter-email');
     const newsletterSuccess = document.getElementById('news-success');
     
-    newsletterForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        
-        if (checkEmail(newsletterEmail.value.trim())) {
-            // Show inline success message
-            newsletterSuccess.style.display = 'flex';
-            newsletterEmail.value = '';
-            newsletterEmail.disabled = true;
-            newsletterForm.querySelector('button').disabled = true;
+    if (newsletterForm && newsletterEmail) {
+        newsletterForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const emailVal = newsletterEmail.value.trim();
             
-            setTimeout(() => {
-                newsletterSuccess.style.opacity = '0';
-                setTimeout(() => {
-                    newsletterSuccess.style.display = 'none';
-                    newsletterSuccess.style.opacity = '1';
-                    newsletterEmail.disabled = false;
-                    newsletterForm.querySelector('button').disabled = false;
-                }, 500);
-            }, 4000);
-        }
-    });
+            if (checkEmail(emailVal)) {
+                try {
+                    await fetch('/api/newsletter', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email: emailVal })
+                    });
+                } catch(err) {
+                    console.warn('Newsletter error:', err);
+                }
+
+                if (newsletterSuccess) {
+                    // Show inline success message
+                    newsletterSuccess.style.display = 'flex';
+                    newsletterEmail.value = '';
+                    newsletterEmail.disabled = true;
+                    const btn = newsletterForm.querySelector('button');
+                    if (btn) btn.disabled = true;
+                    
+                    setTimeout(() => {
+                        newsletterSuccess.style.opacity = '0';
+                        setTimeout(() => {
+                            newsletterSuccess.style.display = 'none';
+                            newsletterSuccess.style.opacity = '1';
+                            newsletterEmail.disabled = false;
+                            if (btn) btn.disabled = false;
+                        }, 500);
+                    }, 4000);
+                }
+            }
+        });
+    }
 
 });
