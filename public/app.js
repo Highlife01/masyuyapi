@@ -200,7 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'premium-towers': {
             title: 'Uygun Premium Towers',
             location: 'Ataşehir, İstanbul',
-            image: 'images/hero.png',
+            image: 'images/hero.webp',
             desc: 'İstanbul finans dünyasının parlayan merkezinde yükselen Uygun Premium Towers, modern mimarisi ve zengin sosyal alanlarıyla seçkin bir rezidans yaşamı sunmaktadır. 360° kesintisiz İstanbul manzaralı terası, tam kapsamlı akıllı ev sistemleri ve A Plus sosyal kulübüyle kalitenin yeni adresidir.',
             specs: [
                 { label: 'Teslim Tarihi', value: 'Aralık 2026' },
@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'bodrum-mansions': {
             title: 'Soyupak Yalıkavak Mansions',
             location: 'Yalıkavak, Bodrum',
-            image: 'images/villa.png',
+            image: 'images/villa.webp',
             desc: 'Yalıkavak\'ın en prestijli koylarından birinde denize sıfır olarak inşa edilen Soyupak Mansions, doğayla iç içe lüks yaşam arayanlar için tasarlandı. Sadece 12 seçkin aileye ev sahipliği yapacak olan projede her malikanenin kendine özel kum plajı, helikopter pisti erişimi, ısıtmalı infinity havuzu ve akıllı enerji yönetim sistemi bulunmaktadır.',
             specs: [
                 { label: 'Teslim Tarihi', value: 'Haziran 2027' },
@@ -226,7 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'cankaya-plaza': {
             title: 'Yanar Ümitköy Plaza',
             location: 'Ümitköy, Ankara',
-            image: 'images/commercial.png',
+            image: 'images/commercial.webp',
             desc: 'Ankara iş dünyasının yeni parlayan yıldızı Ümitköy\'de, geleceğin çalışma trendlerine göre inşa edilen Yanar Plaza. LEED Gold çevre sertifikasına sahip, yenilenebilir güneş enerjisi desteğiyle kendi ortak alan enerjisini üretebilen, 180 modüler ofis ve seçkin markaların yer aldığı lüks alışveriş caddesi ile şirketiniz için kusursuz prestij sağlar.',
             specs: [
                 { label: 'Teslim Durumu', value: 'Tamamlandı (Yaşam Başladı)' },
@@ -239,7 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'arsuz-villas': {
             title: 'Uygun Arsuz Sahil Villaları',
             location: 'Arsuz, Hatay',
-            image: 'images/estate.png',
+            image: 'images/estate.webp',
             desc: 'Denize sıfır konumda, taş ve çelik mimariyle inşa edilen 16 adet butik lüks malikane. Her villa müstakil yüzme havuzu, geniş teras ve akıllı ev sistemleriyle donatılmıştır.',
             specs: [
                 { label: 'Teslim Durumu', value: 'Tamamlandı (Teslim)' },

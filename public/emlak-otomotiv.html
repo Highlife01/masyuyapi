@@ -22,7 +22,7 @@
             padding: 160px 0 80px 0;
             background: radial-gradient(circle at 50% 20%, rgba(197, 168, 128, 0.18) 0%, rgba(15, 18, 23, 0.96) 75%),
                         linear-gradient(180deg, rgba(7, 9, 11, 0.92) 0%, #0f1217 100%),
-                        url('images/automotive.png') center/cover no-repeat;
+                        url('images/automotive.webp') center/cover no-repeat;
             background-blend-mode: overlay;
             border-bottom: 1px solid var(--border-gold);
             text-align: center;
@@ -450,7 +450,7 @@
                 price: '48.500.000 ₺',
                 takas: true,
                 status: 'Satışta',
-                img: 'images/hero.png'
+                img: 'images/hero.webp'
             },
             {
                 id: 'eo2',
@@ -462,7 +462,7 @@
                 price: '115.000.000 ₺',
                 takas: true,
                 status: 'Satışta',
-                img: 'images/estate.png'
+                img: 'images/estate.webp'
             },
             {
                 id: 'eo3',
@@ -474,7 +474,7 @@
                 price: '34.000.000 ₺',
                 takas: true,
                 status: 'Satışta',
-                img: 'images/commercial.png'
+                img: 'images/commercial.webp'
             },
             {
                 id: 'eo4',
@@ -486,7 +486,7 @@
                 price: '62.000.000 ₺',
                 takas: false,
                 status: 'Rezerve',
-                img: 'images/commercial.png'
+                img: 'images/commercial.webp'
             },
             // OTOMOTİV
             {
@@ -499,7 +499,7 @@
                 price: '22.800.000 ₺',
                 takas: true,
                 status: 'Satışta',
-                img: 'images/automotive.png'
+                img: 'images/automotive.webp'
             },
             {
                 id: 'eo6',
@@ -511,7 +511,7 @@
                 price: '16.400.000 ₺',
                 takas: true,
                 status: 'Satışta',
-                img: 'images/automotive.png'
+                img: 'images/automotive.webp'
             },
             {
                 id: 'eo7',
@@ -523,7 +523,7 @@
                 price: '19.250.000 ₺',
                 takas: true,
                 status: 'Satışta',
-                img: 'images/automotive.png'
+                img: 'images/automotive.webp'
             },
             // İŞ MAKİNESİ & FİLO
             {
@@ -536,7 +536,7 @@
                 price: '12.500.000 ₺',
                 takas: true,
                 status: 'Satışta',
-                img: 'images/hero.png'
+                img: 'images/hero.webp'
             },
             {
                 id: 'eo9',
@@ -548,7 +548,7 @@
                 price: '28.000.000 ₺',
                 takas: true,
                 status: 'Satışta',
-                img: 'images/commercial.png'
+                img: 'images/commercial.webp'
             }
         ];
 
@@ -580,7 +580,7 @@
 
                 card.innerHTML = `
                     <div class="listing-img-box">
-                        <img src="${item.img || 'images/hero.png'}" alt="${item.title}">
+                        <img src="${item.img || 'images/hero.webp'}" alt="${item.title}">
                         <div class="listing-tag">${item.type}</div>
                         ${item.takas ? '<div class="listing-badge-takas"><i class="fa-solid fa-rotate"></i> Takasa Uygun</div>' : ''}
                     </div>

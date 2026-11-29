@@ -33,7 +33,7 @@
         .calculator-banner {
             padding: 140px 0 60px 0;
             background: linear-gradient(180deg, rgba(15, 18, 22, 0.9) 0%, #07090b 100%), 
-                        url('images/hero.png') no-repeat center center/cover;
+                        url('images/hero.webp') no-repeat center center/cover;
             text-align: center;
             border-bottom: 1px solid rgba(197, 168, 128, 0.15);
         }
@@ -939,6 +939,9 @@
                     </button>
                     
                     <div class="dropdown-export" style="display: flex; gap: 8px;">
+                        <button class="btn btn-gold btn-sm" onclick="openOfferModal()">
+                            <i class="fa-solid fa-paper-plane"></i> Teklif Al
+                        </button>
                         <button class="btn btn-outline-white btn-sm" onclick="exportExcel()">
                             <i class="fa-solid fa-file-excel"></i> Excel
                         </button>
@@ -1022,6 +1025,22 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <!-- Masyu Yapı Direct CRM Offer Callout -->
+        <div class="calculator-card" style="border: 1px solid var(--gold-main); background: linear-gradient(135deg, rgba(197, 168, 128, 0.12) 0%, rgba(25, 29, 36, 0.85) 100%);">
+            <div class="calculator-card-body" style="text-align: center; padding: 40px 25px;">
+                <div style="display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%; background: rgba(197, 168, 128, 0.18); color: var(--gold-main); font-size: 26px; margin-bottom: 16px; border: 1px solid var(--gold-main);">
+                    <i class="fa-solid fa-file-signature"></i>
+                </div>
+                <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.6rem; color: #fff; margin-bottom: 10px;">Arsanız İçin Resmi Masyu Yapı Teklifi Alın</h3>
+                <p style="color: var(--grey-light); max-width: 680px; margin: 0 auto 22px auto; font-size: 0.95rem; line-height: 1.6;">
+                    Simüle ettiğiniz arsa payı, inşaat hakkı ve tahsis verilerini uzman mühendislerimize iletin; ada/parselinize özel resmi kat karşılığı inşaat ve kentsel dönüşüm fizibilite raporunuzu ücretsiz hazırlayalım.
+                </p>
+                <button class="btn btn-gold" onclick="openOfferModal()" style="padding: 14px 32px; font-size: 1rem; font-weight: 600; box-shadow: 0 8px 25px rgba(197, 168, 128, 0.25);">
+                    <i class="fa-solid fa-paper-plane"></i> Hesaplama Raporunu Uzmana İlet & Resmi Teklif Al
+                </button>
             </div>
         </div>
     </main>
@@ -1249,6 +1268,55 @@
             <div class="modal-footer">
                 <button class="btn btn-outline-white btn-sm" onclick="closeModal('distribution')">İptal</button>
                 <button class="btn btn-gold btn-sm" onclick="applyDistribution()">Tahsisi Uygula</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Direct CRM Offer Modal -->
+    <div class="modal-overlay" id="offerModal">
+        <div class="modal" style="max-width: 580px;">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-file-signature" style="color: var(--gold-main); margin-right: 8px;"></i> Resmi Kat Karşılığı Teklif Talebi</h3>
+                <button class="modal-close" onclick="closeModal('offer')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="color: var(--grey-light); font-size: 0.9rem; margin-bottom: 18px;">
+                    Hesapladığınız inşaat parametreleri ve arsa verileri teklif talebinize otomatik eklenecektir. Uzmanlarımız sizinle iletişime geçecektir.
+                </p>
+                <div id="offerCalcSummary" style="background: rgba(7, 9, 11, 0.6); border: 1px solid rgba(197, 168, 128, 0.2); border-radius: 10px; padding: 14px 18px; margin-bottom: 18px; font-size: 0.85rem; color: var(--gold-main); line-height: 1.6;">
+                    <!-- Auto Injected Summary -->
+                </div>
+                <form id="offerForm" onsubmit="event.preventDefault(); submitOfferLead();">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label style="font-size: 0.8rem; color: var(--white); font-weight: 600; display: block; margin-bottom: 6px;">Adınız Soyadınız *</label>
+                            <input type="text" id="offerName" required placeholder="Adınız Soyadınız" class="form-control">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label style="font-size: 0.8rem; color: var(--white); font-weight: 600; display: block; margin-bottom: 6px;">Telefon Numaranız *</label>
+                            <input type="tel" id="offerPhone" required placeholder="05XX XXX XX XX" class="form-control">
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label style="font-size: 0.8rem; color: var(--white); font-weight: 600; display: block; margin-bottom: 6px;">E-Posta Adresiniz</label>
+                            <input type="email" id="offerEmail" placeholder="ornek@posta.com" class="form-control">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label style="font-size: 0.8rem; color: var(--white); font-weight: 600; display: block; margin-bottom: 6px;">İl / İlçe / Bölge *</label>
+                            <input type="text" id="offerCity" required placeholder="Örn: Adana / Seyhan" class="form-control">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 14px;">
+                        <label style="font-size: 0.8rem; color: var(--white); font-weight: 600; display: block; margin-bottom: 6px;">Ada / Parsel veya Ek Notlar</label>
+                        <textarea id="offerNotes" rows="2" placeholder="Ada/Parsel numarası, imar durumu veya özel talepleriniz..." class="form-control" style="resize: vertical;"></textarea>
+                    </div>
+                    <div id="offerAlert" style="display:none; padding: 10px; border-radius: 8px; margin-bottom: 14px; font-size: 0.85rem;"></div>
+                    <div class="modal-footer" style="padding: 0; background: none; display: flex; justify-content: flex-end; gap: 10px;">
+                        <button type="button" class="btn btn-outline-white btn-sm" onclick="closeModal('offer')">Vazgeç</button>
+                        <button type="submit" id="offerSubmitBtn" class="btn btn-gold btn-sm"><i class="fa-solid fa-paper-plane"></i> Teklif Talebini Gönder</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
@@ -1666,6 +1734,79 @@
 
         function closeModal(type) {
             document.getElementById(type + 'Modal').classList.remove('show');
+        }
+
+        function openOfferModal() {
+            const project = CalculationService.getProjectData();
+            const sumEl = document.getElementById('offerCalcSummary');
+            if (sumEl) {
+                sumEl.innerHTML = `
+                    <strong>Mevcut Hesaplama Verileri:</strong><br>
+                    • Arsa Alanı: <strong>${formatNumber(project.landArea)} m²</strong> | KAKS / Emsal: <strong>${project.far}</strong><br>
+                    • Toplam İnşaat Alanı: <strong>${formatNumber(project.totalConstructionArea)} m²</strong><br>
+                    • Malik Emsal Payı (%${project.ownerSharePercentage}): <strong>${formatNumber(project.ownerConstructionArea)} m²</strong><br>
+                    • Kayıtlı Hissedar: <strong>${shareholders.length} kişi</strong>
+                `;
+            }
+            const alertEl = document.getElementById('offerAlert');
+            if (alertEl) alertEl.style.display = 'none';
+            document.getElementById('offerModal').classList.add('show');
+        }
+
+        async function submitOfferLead() {
+            const name = document.getElementById('offerName').value.trim();
+            const phone = document.getElementById('offerPhone').value.trim();
+            const email = document.getElementById('offerEmail').value.trim();
+            const city = document.getElementById('offerCity').value.trim();
+            const notes = document.getElementById('offerNotes').value.trim();
+            const btn = document.getElementById('offerSubmitBtn');
+            const alertEl = document.getElementById('offerAlert');
+
+            const project = CalculationService.getProjectData();
+            const message = [
+                `KAT KARŞILIĞI HESAPLAMA SİMÜLASYONU RAPORU:`,
+                `Arsa Alanı: ${formatNumber(project.landArea)} m²`,
+                `Emsal (KAKS): ${project.far} (İlave Emsal: %${project.additionalFar})`,
+                `Müteahhit / Malik Paylaşımı: %${project.contractorSharePercentage} / %${project.ownerSharePercentage}`,
+                `Toplam Emsal İnşaat: ${formatNumber(project.totalConstructionArea)} m²`,
+                `Malikler Toplam Emsali: ${formatNumber(project.ownerConstructionArea)} m²`,
+                `Hissedar Sayısı: ${shareholders.length}`,
+                `Ada/Parsel & Notlar: ${notes || 'Belirtilmedi'}`
+            ].join('\n');
+
+            try {
+                btn.disabled = true;
+                btn.textContent = 'Gönderiliyor…';
+                if (window.CK_CRM) {
+                    await window.CK_CRM.saveIncomingLead({
+                        name,
+                        phone,
+                        email,
+                        city,
+                        service: 'Kat Karşılığı Simülasyon Teklifi',
+                        message
+                    });
+                }
+                alertEl.style.display = 'block';
+                alertEl.style.background = 'rgba(16, 185, 129, 0.2)';
+                alertEl.style.color = '#34d399';
+                alertEl.style.border = '1px solid #10b981';
+                alertEl.textContent = 'Teklif talebiniz başarıyla alındı! Mühendislik ekibimiz en kısa sürede sizinle iletişime geçecektir.';
+                document.getElementById('offerForm').reset();
+                setTimeout(() => {
+                    closeModal('offer');
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Teklif Talebini Gönder';
+                }, 2500);
+            } catch(err) {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Teklif Talebini Gönder';
+                alertEl.style.display = 'block';
+                alertEl.style.background = 'rgba(239, 68, 68, 0.2)';
+                alertEl.style.color = '#f87171';
+                alertEl.style.border = '1px solid #ef4444';
+                alertEl.textContent = err.message || 'Hata oluştu. Lütfen tekrar deneyin.';
+            }
         }
 
         function saveShareholder() {
@@ -2142,6 +2283,8 @@
         <i class="fa-solid fa-arrow-up"></i>
     </button>
 
+    <!-- CRM Leads Engine -->
+    <script src="crm-leads.js"></script>
     <!-- Custom JS -->
     <script src="app.js"></script>
 </body>

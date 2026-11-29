@@ -13,7 +13,7 @@ function token(req){return req.headers.cookie?.match(/(?:^|; )masyu_session=([^;
 const statuses=['Yeni','Görüşülüyor','Teklif İletildi','Tamamlandı'];
 http.createServer(async(req,res)=>{try{
  const url=new URL(req.url,'http://localhost');
- res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options','DENY');
+ res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options','DENY');res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
  if(req.method!=='GET'&&req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host)return reply(res,403,{error:'Geçersiz kaynak'});
  if(url.pathname==='/api/login'&&req.method==='POST'){
   const key=req.socket.remoteAddress,now=Date.now(),recent=attempts.get(key)||{count:0,until:0};
@@ -32,6 +32,12 @@ http.createServer(async(req,res)=>{try{
   for(const key of ['name','phone','email','city','service','message'])lead[key]=String(input[key]||'').trim().slice(0,key==='message'?5000:250);
   db.prepare('INSERT INTO leads VALUES (?,?)').run(lead.id,JSON.stringify(lead));return reply(res,201,{id:lead.id});
  }
+ if(url.pathname==='/api/newsletter'&&req.method==='POST'){
+  const input=await body(req),email=String(input.email||'').trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>150)return reply(res,400,{error:'Geçerli bir e-posta adresi girin'});
+  const lead={id:randomBytes(12).toString('hex'),timestamp:Date.now(),date:new Date().toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'}),status:'Yeni',name:'E-Bülten Abonesi',email,phone:'-',city:'-',service:'E-Bülten Aboneliği',message:`Web sitesi e-bülten listesine yeni abonelik talebi (${email}).`};
+  db.prepare('INSERT INTO leads VALUES (?,?)').run(lead.id,JSON.stringify(lead));return reply(res,201,{id:lead.id,ok:true});
+ }
  if(url.pathname.startsWith('/api/')){
   if(!(sessions.get(token(req))>Date.now()))return reply(res,401,{error:'Oturum açmanız gerekiyor'});
   if(url.pathname==='/api/session')return reply(res,200,{email:process.env.ADMIN_EMAIL,role:'superadmin'});
@@ -43,5 +49,5 @@ http.createServer(async(req,res)=>{try{
  if(req.method!=='GET'&&req.method!=='HEAD')return reply(res,405,{error:'Geçersiz yöntem'});
  let path=decodeURIComponent(url.pathname);if(path==='/')path='/index.html';if(!extname(path))path+='.html';
  const file=resolve(root,'.'+path);if(!file.startsWith(root+sep))return reply(res,403,{error:'Erişim yok'});
- try{const data=readFileSync(file);res.writeHead(200,{'Content-Type':({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.xml':'application/xml','.txt':'text/plain'})[extname(file)]||'application/octet-stream'});res.end(req.method==='HEAD'?undefined:data);}catch{return reply(res,404,{error:'Sayfa bulunamadı'});}
+ try{const data=readFileSync(file);res.writeHead(200,{'Content-Type':({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon','.json':'application/json','.xml':'application/xml','.txt':'text/plain'})[extname(file)]||'application/octet-stream'});res.end(req.method==='HEAD'?undefined:data);}catch{return reply(res,404,{error:'Sayfa bulunamadı'});}
  }catch{reply(res,400,{error:'İşlem tamamlanamadı. Lütfen tekrar deneyin.'});}}).listen(process.env.PORT||3000,'127.0.0.1',()=>console.log('Masyu Yapı: http://localhost:'+(process.env.PORT||3000)));

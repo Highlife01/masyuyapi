@@ -35,8 +35,8 @@
       "@type": "GeneralContractor",
       "name": "Masyu Yapı",
       "url": "https://www.masyuyapi.com.tr",
-      "logo": "https://www.masyuyapi.com.tr/images/hero.png",
-      "image": "https://www.masyuyapi.com.tr/images/hero.png",
+      "logo": "https://www.masyuyapi.com.tr/images/hero.webp",
+      "image": "https://www.masyuyapi.com.tr/images/hero.webp",
       "telephone": "+905459565499",
       "email": "info@masyuyapi.com.tr",
       "priceRange": "$$$$",
@@ -64,7 +64,7 @@
             padding: 160px 0 90px 0;
             background: radial-gradient(circle at 50% 20%, rgba(197, 168, 128, 0.15) 0%, rgba(15, 18, 23, 0.95) 75%),
                         linear-gradient(180deg, rgba(7, 9, 11, 0.9) 0%, #0f1217 100%),
-                        url('images/hero.png') center/cover no-repeat;
+                        url('images/hero.webp') center/cover no-repeat;
             background-blend-mode: overlay;
             position: relative;
             border-bottom: 1px solid var(--border-gold);
@@ -637,12 +637,67 @@
                                 <div style="font-size: 1.1rem; font-weight: 700; color: #10b981; margin-top: 10px;" id="simValuationEstimate">Tahmini Portföy Değeri: ~100.800.000 ₺</div>
                             </div>
 
-                            <div style="display: flex; justify-content: center; gap: 12px; margin-top: 20px;">
-                                <a href="/katkarshesaplama" class="btn btn-gold btn-sm">
+                            <div style="display: flex; justify-content: center; gap: 12px; margin-top: 20px; flex-wrap: wrap;">
+                                <a href="#regionalLeadSection" class="btn btn-gold btn-sm">
+                                    <i class="fa-solid fa-paper-plane"></i> Bu Bölge İçin Teklif Al
+                                </a>
+                                <a href="/katkarshesaplama" class="btn btn-outline-white btn-sm">
                                     <i class="fa-solid fa-users"></i> Hissedarları Detaylı Hesapla <i class="fa-solid fa-arrow-right"></i>
                                 </a>
                             </div>
                         </div>
+                    </div>
+                </div>
+
+                <!-- REGIONAL QUICK OFFER & LEAD FORM -->
+                <div id="regionalLeadSection" style="margin-bottom: 60px; background: linear-gradient(135deg, rgba(197, 168, 128, 0.1) 0%, rgba(15, 18, 23, 0.95) 100%); border: 1px solid var(--border-gold); border-radius: 16px; padding: 40px 30px; box-shadow: var(--shadow-luxury);">
+                    <div style="max-width: 800px; margin: 0 auto;">
+                        <div class="text-center" style="margin-bottom: 25px;">
+                            <span class="sub-title" id="formBadgeTitle">BÖLGESEL RESMİ TEKLİF & EKSPERTİZ</span>
+                            <h2 style="font-family: var(--font-heading); color: var(--text-white); font-size: 1.8rem; margin-top: 8px;" id="formRegionHeading">
+                                Bu Bölge İçin İnşaat Teklifi & Ücretsiz Keşif Alın
+                            </h2>
+                            <p style="color: var(--text-grey-light); font-size: 0.95rem; margin-top: 10px;">
+                                Arsanız veya binanız için ada/parsel bazlı imar durumu incelemesi, kat karşılığı paylaşım fizibilitesi ve kentsel dönüşüm resmi teklifinizi hazırlayalım.
+                            </p>
+                        </div>
+
+                        <form id="regionalLeadForm" onsubmit="event.preventDefault(); submitRegionalLead();">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                                <div>
+                                    <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-white); margin-bottom: 6px;">Adınız Soyadınız *</label>
+                                    <input type="text" id="rLeadName" required placeholder="Adınız Soyadınız" class="geo-filter-control" style="background: rgba(7, 9, 11, 0.8);">
+                                </div>
+                                <div>
+                                    <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-white); margin-bottom: 6px;">Telefon Numaranız *</label>
+                                    <input type="tel" id="rLeadPhone" required placeholder="05XX XXX XX XX" class="geo-filter-control" style="background: rgba(7, 9, 11, 0.8);">
+                                </div>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                                <div>
+                                    <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-white); margin-bottom: 6px;">E-Posta Adresiniz</label>
+                                    <input type="email" id="rLeadEmail" placeholder="ornek@posta.com" class="geo-filter-control" style="background: rgba(7, 9, 11, 0.8);">
+                                </div>
+                                <div>
+                                    <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-white); margin-bottom: 6px;">Ada / Parsel / Mahalle</label>
+                                    <input type="text" id="rLeadParcel" placeholder="Örn: 1024 Ada 5 Parsel" class="geo-filter-control" style="background: rgba(7, 9, 11, 0.8);">
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 20px;">
+                                <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-white); margin-bottom: 6px;">Mesajınız & Arsa / Yapı Detayları *</label>
+                                <textarea id="rLeadMessage" required rows="3" placeholder="Arsanızın metrekaresi, mevcut yapı durumu veya sormak istediğiniz sorular..." class="geo-filter-control" style="background: rgba(7, 9, 11, 0.8); resize: vertical; height: auto;"></textarea>
+                            </div>
+
+                            <div id="rLeadAlert" style="display:none; padding: 12px; border-radius: 8px; margin-bottom: 18px; font-size: 0.9rem; text-align: center;"></div>
+
+                            <div style="text-align: center;">
+                                <button type="submit" id="rLeadSubmitBtn" class="btn btn-gold" style="padding: 15px 40px; font-size: 1rem; font-weight: 700;">
+                                    <i class="fa-solid fa-paper-plane"></i> Teklif & Keşif Talebini Gönder
+                                </button>
+                            </div>
+                        </form>
                     </div>
                 </div>
 
@@ -1305,6 +1360,12 @@
 
             // 10. Inject Dynamic JSON-LD Schema
             injectJsonLd(cityData, distData, servData, canonicalUrl);
+
+            // 11. Update Regional Lead Form Heading
+            const formHeading = document.getElementById('formRegionHeading');
+            if (formHeading) {
+                formHeading.textContent = `${distData.name} (${cityData.name}) İçin Teklif & Keşif Alın`;
+            }
         }
 
         // ==================== LOCAL SIMULATOR ====================
@@ -1433,6 +1494,66 @@
             document.getElementById('geo-jsonld-breadcrumb').textContent = JSON.stringify(breadcrumbSchema);
         }
 
+        // ==================== REGIONAL LEAD SUBMISSION ====================
+        async function submitRegionalLead() {
+            const name = document.getElementById('rLeadName').value.trim();
+            const phone = document.getElementById('rLeadPhone').value.trim();
+            const email = document.getElementById('rLeadEmail').value.trim();
+            const parcel = document.getElementById('rLeadParcel').value.trim();
+            const message = document.getElementById('rLeadMessage').value.trim();
+            const btn = document.getElementById('rLeadSubmitBtn');
+            const alertEl = document.getElementById('rLeadAlert');
+
+            const cityData = GEO_DATABASE.cities[currentCityKey] || { name: 'Adana' };
+            const distData = cityData.districts ? cityData.districts[currentDistrictKey] || { name: 'Seyhan' } : { name: 'Genel' };
+            const servData = GEO_DATABASE.services[currentServiceKey] || { title: 'İnşaat ve Kat Karşılığı' };
+            const landArea = document.getElementById('simLandArea') ? document.getElementById('simLandArea').value : '';
+            const far = document.getElementById('simFar') ? document.getElementById('simFar').value : '';
+            const estVal = document.getElementById('simValuationEstimate') ? document.getElementById('simValuationEstimate').textContent : '';
+
+            const fullMessage = [
+                `BÖLGESEL HIZLI TEKLİF & KEŞİF TALEBİ:`,
+                `Lokasyon: ${distData.name} (${cityData.name})`,
+                `Hizmet: ${servData.title}`,
+                `Simülatör Verisi: ${landArea} m² Arsa (Emsal: ${far}) - ${estVal}`,
+                `Ada / Parsel / Mahalle: ${parcel || 'Belirtilmedi'}`,
+                `Müşteri Mesajı:\n${message}`
+            ].join('\n');
+
+            try {
+                btn.disabled = true;
+                btn.textContent = 'Gönderiliyor…';
+                if (window.CK_CRM) {
+                    await window.CK_CRM.saveIncomingLead({
+                        name,
+                        phone,
+                        email,
+                        city: `${cityData.name} / ${distData.name}`,
+                        service: `${servData.title} (${distData.name})`,
+                        message: fullMessage
+                    });
+                }
+                alertEl.style.display = 'block';
+                alertEl.style.background = 'rgba(16, 185, 129, 0.2)';
+                alertEl.style.color = '#34d399';
+                alertEl.style.border = '1px solid #10b981';
+                alertEl.textContent = 'Talebiniz başarıyla alındı! Bölge temsilcimiz en kısa sürede sizinle iletişime geçecektir.';
+                document.getElementById('regionalLeadForm').reset();
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Teklif & Keşif Talebini Gönder';
+                }, 3000);
+            } catch(err) {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Teklif & Keşif Talebini Gönder';
+                alertEl.style.display = 'block';
+                alertEl.style.background = 'rgba(239, 68, 68, 0.2)';
+                alertEl.style.color = '#f87171';
+                alertEl.style.border = '1px solid #ef4444';
+                alertEl.textContent = err.message || 'Hata oluştu. Lütfen tekrar deneyin.';
+            }
+        }
+
         // Mobile Nav Trigger
         document.addEventListener('DOMContentLoaded', () => {
             const toggleBtn = document.getElementById('mobile-menu-toggle');
@@ -1456,5 +1577,7 @@
             renderGeoPage();
         });
     </script>
+    <!-- CRM Leads Engine -->
+    <script src="crm-leads.js"></script>
 </body>
 </html>
